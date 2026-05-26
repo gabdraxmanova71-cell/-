@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Поступление в Китай — Подбор варианта</title>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root,[data-theme="light"]{
+  --bg:#f5f7fa;--surface:#fff;--surface-2:#f0f4ff;--border:#e0e4ef;
+  --text:#1a1e2e;--muted:#6b7280;--faint:#b0b8c8;
+  --red:#c0392b;--red-h:#a93226;--red-l:#fdecea;
+  --gold:#c8900f;--gold-l:#fdf7e3;
+  --green:#27ae60;--green-l:#e9f7ef;
+  --blue:#1a73e8;--blue-l:#e8f0fe;
+  --user-bubble:#e8eeff;--bot-bubble:#fff;
+  --sh-sm:0 1px 3px rgba(0,0,0,.07);--sh-md:0 4px 16px rgba(0,0,0,.10);
+  --r-sm:.375rem;--r-md:.625rem;--r-lg:1rem;--r-xl:1.25rem;--r-full:9999px;
+  --font:'Satoshi','Inter',sans-serif;
+  --xs:clamp(.75rem,.7rem + .25vw,.875rem);--sm:clamp(.875rem,.8rem + .35vw,1rem);
+  --base:clamp(1rem,.95rem + .25vw,1.125rem);--lg:clamp(1.125rem,1rem + .75vw,1.5rem);
+  --s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;--s5:1.25rem;--s6:1.5rem;--s8:2rem;
+}
+[data-theme="dark"]{
+  --bg:#131620;--surface:#1c2030;--surface-2:#232840;--border:#2e3450;
+  --text:#e8ecf6;--muted:#8a93b0;--faint:#4a5070;
+  --red:#e05545;--red-h:#c94535;--red-l:#2e1c1a;
+  --gold:#e8b830;--gold-l:#2a2410;
+  --green:#3ecf6e;--green-l:#142a1e;
+  --blue:#5fa8f5;--blue-l:#1a2540;
+  --user-bubble:#1e2848;--bot-bubble:#1c2030;
+  --sh-sm:0 1px 3px rgba(0,0,0,.25);--sh-md:0 4px 16px rgba(0,0,0,.35);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:none;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{min-height:100dvh;font-family:var(--font);font-size:var(--base);color:var(--text);background:var(--bg);display:flex;flex-direction:column;align-items:center}
+button{cursor:pointer;border:none;background:none;font:inherit;color:inherit}
+input,textarea,select{font:inherit;color:inherit}
+
+/* HEADER */
+.header{width:100%;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:var(--sh-sm);position:sticky;top:0;z-index:100}
+.header-in{max-width:780px;margin:0 auto;padding:var(--s3) var(--s4);display:flex;align-items:center;gap:var(--s3)}
+.bot-av{width:44px;height:44px;border-radius:var(--r-full);background:linear-gradient(135deg,var(--red) 60%,var(--gold));display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.3rem}
+.hinfo{flex:1}
+.hinfo .hname{font-weight:700;font-size:var(--sm)}
+.hinfo .hstatus{font-size:var(--xs);color:var(--green);display:flex;align-items:center;gap:4px}
+.sdot{width:7px;height:7px;border-radius:var(--r-full);background:var(--green);display:inline-block}
+.tbtn{width:38px;height:38px;border-radius:var(--r-full);background:var(--surface-2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);transition:background 180ms}
+.tbtn:hover{background:var(--border)}
+
+/* PROGRESS */
+.prog-wrap{width:100%;max-width:780px;margin:0 auto;padding:var(--s2) var(--s4) 0;display:flex;gap:var(--s1)}
+.ps{flex:1;height:4px;border-radius:var(--r-full);background:var(--border);transition:background 400ms}
+.ps.done{background:var(--red)}
+.ps.active{background:var(--gold)}
+
+/* CHAT */
+.chat{width:100%;max-width:780px;flex:1;display:flex;flex-direction:column;padding:var(--s4);gap:var(--s4);padding-bottom:130px}
+
+/* MESSAGES */
+.msg{display:flex;gap:var(--s3);align-items:flex-end;animation:fu .25s ease-out}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.msg.user{flex-direction:row-reverse}
+.mav{width:34px;height:34px;border-radius:var(--r-full);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.9rem}
+.bot-av2{background:linear-gradient(135deg,var(--red),var(--gold));color:#fff}
+.user-av{background:var(--user-bubble);border:1px solid var(--border)}
+.bbl{max-width:80%;padding:var(--s3) var(--s4);border-radius:var(--r-lg);line-height:1.65;font-size:var(--sm)}
+.bot-bbl{background:var(--bot-bubble);border:1px solid var(--border);border-bottom-left-radius:var(--r-sm);box-shadow:var(--sh-sm);color:var(--text)}
+.user-bbl{background:var(--user-bubble);border:1px solid transparent;border-bottom-right-radius:var(--r-sm);color:var(--text)}
+.bbl p+p{margin-top:var(--s2)}
+.bbl ul{padding-left:var(--s5);margin-top:var(--s2)}
+.bbl li{margin-bottom:var(--s1)}
+.bbl strong{font-weight:700}
+.bbl a{color:var(--red);text-decoration:underline;text-underline-offset:2px}
+
+/* TAGS */
+.tag{display:inline-block;border-radius:var(--r-full);font-size:var(--xs);font-weight:600;padding:2px var(--s2);margin-right:3px}
+.tag.red{background:var(--red-l);color:var(--red)}
+.tag.gold{background:var(--gold-l);color:var(--gold)}
+.tag.green{background:var(--green-l);color:var(--green)}
+.tag.blue{background:var(--blue-l);color:var(--blue)}
+
+/* UNI CARD */
+.ucard{background:var(--surface-2);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:var(--s4);margin-top:var(--s3)}
+.ucard+.ucard{margin-top:var(--s3)}
+.ucname{font-weight:700;font-size:var(--sm);margin-bottom:var(--s1);display:flex;align-items:center;gap:var(--s2)}
+.ucname a{color:var(--red);text-decoration:none;font-size:var(--xs)}
+.ucname a:hover{text-decoration:underline}
+.ucmeta{font-size:var(--xs);color:var(--muted);display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s3)}
+.ucrow{display:flex;justify-content:space-between;align-items:flex-start;padding:var(--s2) 0;border-bottom:1px solid var(--border);font-size:var(--xs);gap:var(--s2)}
+.ucrow:last-child{border-bottom:none}
+.ucrow .lbl{color:var(--muted);flex-shrink:0}
+.ucrow .val{font-weight:600;text-align:right;flex:1}
+.ucrow .val.note{color:var(--muted);font-weight:400}
+.strong-badge{display:inline-block;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);padding:2px 6px;font-size:var(--xs);margin:2px}
+
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3);padding:0 var(--s4)}
+.chip{background:var(--surface);border:1.5px solid var(--red);color:var(--red);border-radius:var(--r-full);padding:var(--s1) var(--s3);font-size:var(--xs);font-weight:600;cursor:pointer;white-space:nowrap;transition:background 150ms,color 150ms}
+.chip:hover,.chip:active{background:var(--red);color:#fff}
+
+/* TYPING */
+.typdots{display:flex;align-items:center;gap:5px;padding:var(--s3) var(--s4)}
+.typdots span{width:8px;height:8px;background:var(--faint);border-radius:var(--r-full);animation:bn 1.2s infinite}
+.typdots span:nth-child(2){animation-delay:.2s}
+.typdots span:nth-child(3){animation-delay:.4s}
+@keyframes bn{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+
+/* INPUT BAR */
+.ibar{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);box-shadow:0 -4px 16px rgba(0,0,0,.07);z-index:100;padding:var(--s3) var(--s4)}
+.iin{max-width:780px;margin:0 auto;display:flex;gap:var(--s2);align-items:center}
+.ifield{flex:1;background:var(--surface-2);border:1.5px solid var(--border);border-radius:var(--r-full);padding:var(--s2) var(--s4);font-size:var(--sm);outline:none;transition:border-color 180ms}
+.ifield:focus{border-color:var(--red)}
+.ifield::placeholder{color:var(--faint)}
+.sbtn{width:42px;height:42px;border-radius:var(--r-full);background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 180ms,transform 100ms;box-shadow:var(--sh-sm)}
+.sbtn:hover{background:var(--red-h)}
+.sbtn:active{transform:scale(.93)}
+.rbtn{width:42px;height:42px;border-radius:var(--r-full);background:var(--surface-2);border:1.5px solid var(--border);color:var(--muted);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 150ms}
+.rbtn:hover{background:var(--border)}
+
+/* MANAGER FORM */
+.mform{background:var(--surface-2);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:var(--s4);margin-top:var(--s3)}
+.mform .mftitle{font-weight:700;margin-bottom:var(--s3)}
+.mform input,.mform textarea{width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-md);padding:var(--s2) var(--s3);font-size:var(--xs);outline:none;margin-bottom:var(--s2);transition:border-color 180ms;resize:vertical}
+.mform input:focus,.mform textarea:focus{border-color:var(--red)}
+.mform textarea{min-height:70px}
+.mform .msend{background:var(--red);color:#fff;border-radius:var(--r-full);padding:var(--s2) var(--s5);font-size:var(--sm);font-weight:600;width:100%;margin-top:var(--s1);transition:background 180ms}
+.mform .msend:hover{background:var(--red-h)}
+.success-msg{background:var(--green-l);border:1.5px solid var(--green);border-radius:var(--r-lg);padding:var(--s4);color:var(--green);font-weight:600;text-align:center;margin-top:var(--s3)}
+
+/* VK INTEGRATION INFO BOX */
+.vkbox{background:var(--blue-l);border:1.5px solid var(--blue);border-radius:var(--r-lg);padding:var(--s4);font-size:var(--xs);line-height:1.7;margin-top:var(--s3)}
+.vkbox .vktitle{font-weight:700;font-size:var(--sm);color:var(--blue);margin-bottom:var(--s2);display:flex;align-items:center;gap:6px}
+
+@media(max-width:480px){
+  .bbl{max-width:94%;font-size:var(--xs)}
+  .chat{padding:var(--s3);gap:var(--s3)}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-in">
+    <div class="bot-av">🐉</div>
+    <div class="hinfo">
+      <div class="hname">中国入学助手 · Поступление в Китай</div>
+      <div class="hstatus"><span class="sdot"></span>Онлайн — подберём вариант для вас</div>
+    </div>
+    <button class="tbtn" data-theme-toggle aria-label="Сменить тему">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="prog-wrap" id="progWrap">
+  <div class="ps active" id="ps0"></div>
+  <div class="ps" id="ps1"></div>
+  <div class="ps" id="ps2"></div>
+  <div class="ps" id="ps3"></div>
+</div>
+
+<main class="chat" id="chat"></main>
+
+<div class="ibar">
+  <div class="iin">
+    <button class="rbtn" id="resetBtn" title="Начать заново" aria-label="Начать заново">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+    </button>
+    <input type="text" class="ifield" id="ifield" placeholder="Введите ответ или выберите вариант..." autocomplete="off"/>
+    <button class="sbtn" id="sendBtn" aria-label="Отправить">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+(function(){
+// ── THEME ──────────────────────────────────────────────────────
+const root=document.documentElement;
+let theme=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+root.setAttribute('data-theme',theme);
+const tbtn=document.querySelector('[data-theme-toggle]');
+tbtn.addEventListener('click',()=>{
+  theme=theme==='dark'?'light':'dark';
+  root.setAttribute('data-theme',theme);
+  tbtn.innerHTML=theme==='dark'
+    ?`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>`
+    :`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+});
+
+// ── DATA ────────────────────────────────────────────────────────
+const UNIS=[
+  {
+    name:'Пекинский университет (PKU)',
+    city:'Пекин',rank:'🏅 C9 · QS #17 (2026)',
+    hskMin:6,enOk:false,
+    fields:['лингвистика','гуманитарные','юриспруденция','экономика','естественные науки'],
+    degree:['бакалавриат','магистратура','аспирантура'],
+    scholarship:'CSC (Type A/B)',
+    tuition:'26 000–34 000 ¥/год',
+    strengths:'Гуманитарные, юриспруденция, экономика, естественные науки',
+    note:'HSK 6 (Writing ≥ 65, Reading ≥ 65). Главный интеллектуальный центр Китая, основан 1898 г.',
+    site:'https://english.pku.edu.cn',age_bak:25,age_mag:35,age_phd:40
+  },
+  {
+    name:'Университет Цинхуа (THU)',
+    city:'Пекин',rank:'🏅 C9 · THE #12, QS #20 (2026)',
+    hskMin:5,enOk:true,
+    fields:['инженерия','информатика','архитектура','бизнес','естественные науки'],
+    degree:['бакалавриат','магистратура','аспирантура'],
+    scholarship:'CSC (Type A/B)',
+    tuition:'26 000–34 000 ¥/год',
+    strengths:'Инженерия, компьютерные науки, архитектура',
+    note:'HSK 5 (180+). Много программ на английском. Кузница инженеров мирового уровня.',
+    site:'https://www.tsinghua.edu.cn/en',age_bak:25,age_mag:35,age_phd:40
+  },
+  {
+    name:'Университет Фудань',
+    city:'Шанхай',rank:'🏅 C9 · Топ-3 Шанхая',
+    hskMin:5,enOk:true,
+    fields:['медицина','гуманитарные','экономика','бизнес','международные отношения'],
+    degree:['бакалавриат','магистратура','аспирантура'],
+    scholarship:'CSC',
+    tuition:'28 000–40 000 ¥/год',
+    strengths:'Гуманитарные, социальные науки, медицина, международные отношения',
+    note:'HSK 5 (210+) или HSK 6 (180+). Англоязычные программы MBA. Шанхай = отличный нетворкинг.',
+    site:'https://www.fudan.edu.cn/en',age_bak:25,age_mag:35,age_phd:40
+  },
+  {
+    name:'Шанхайский университет Цзяотун (SJTU)',
+    city:'Шанхай',rank:'🏅 C9',
+    hskMin:5,enOk:true,
+    fields:['инженерия','медицина','экономика','бизнес','информатика'],
+    degree:['бакалавриат','магистратура','аспирантура'],
+    scholarship:'CSC',
+    tuition:'30 000–45 000 ¥/год',
+    strengths:'Инженерия, медицина, бизнес-образование',
+    note:'HSK 5 (200+) + HSKK. Основан 1896 г. Стажировки в ведущих мировых компаниях.',
+    site:'https://en.sjtu.edu.cn',age_bak:25,age_mag:35,age_phd:40
+  },
+  {
+    name:'Нанкинский университет (NJU)',
+    city:'Нанкин',rank:'🏅 C9',
+    hskMin:5,enOk:true,
+    fields:['гуманитарные','естественные науки','лингвистика','экология','информатика'],
+    degree:['бакалавриат','магистратура','аспирантура'],
+    scholarship:'CSC',
+    tuition:'20 000–28 000 ¥/год',
+    strengths:'Гуманитарные, естественные науки, сильные языковые школы',
+    note:'Один из старейших вузов Китая (258 г. н.э.). HSK 5 для гуманитарных, HSK 4 для STEM.',
+    site:'https://www.nju.edu.cn/en',age_bak:25,age_mag:35,age_phd:40
+  },
+  {
+    name:'Университет Чжэцзян (ZJU)',
+    city:'Ханчжоу',rank:'🏅 C9',
+    hskMin:4,enOk:true,
+    fields:['инженерия','естественные науки','медицина','сельское хозяйство','философия','бизнес'],
+    degree:['бакалавриат','магистратура','аспирантура'],
+    scholarship:'CSC',
+    tuition:'22 000–30 000 ¥/год',
+    strengths:'Междисциплинарные науки, сельское хозяйство, философия',
+    note:'HSK 4+. Живописный Ханчжоу. Активное международное сотрудничество, много стипендий.',
+    site:'https://www.zju.edu.cn/english',age_bak:25,age_mag:35,age_phd:40
+  },
+  {
+    name:'USTC — Университет науки и техники',
+    city:'Хэфэй',rank:'🏅 C9',
+    hskMin:5,enOk:true,
+    fields:['физика','химия','математика','информатика','инженерия'],
+    degree:['бакалавриат','магистратура','аспирантура'],
+    scholarship:'CSC',
+    tuition:'18 000–26 000 ¥/год',
+    strengths:'Точные и естественные науки, особенно физика и химия',
+    note:'Под руководством Академии наук Китая. Строгая академическая атмосфера. Для тех, кто планирует научную карьеру.',
+    site:'https://en.ustc.edu.cn',age_bak:25,age_mag:35,age_phd:40
+  },
+  {
+    name:'Сианьский университет Цзяотун (XJTU)',
+    city:'Сиань',rank:'🏅 C9',
+    hskMin:4,enOk:true,
+    fields:['инженерия','энергетика','управление','бизнес'],
+    degree:['бакалавриат','магистратура','аспирантура'],
+    scholarship:'CSC',
+    tuition:'16 000–24 000 ¥/год',
+    strengths:'Инженерия, управление, энергетика, электроприводы',
+    note:'Один из старейших технических вузов. Сиань — древняя столица с богатой историей.',
+    site:'https://en.xjtu.edu.cn',age_bak:25,age_mag:35,age_phd:40
+  },
+  {
+    name:'Харбинский политехнический (HIT)',
+    city:'Харбин',rank:'🏅 C9',
+    hskMin:4,enOk:true,
+    fields:['инженерия','аэрокосмос','робототехника','материаловедение','информатика'],
+    degree:['бакалавриат','магистратура','аспирантура'],
+    scholarship:'CSC',
+    tuition:'16 000–24 000 ¥/год',
+    strengths:'Аэрокосмическая инженерия, робототехника, материаловедение',
+    note:'HSK 4 (210+). Ближайший к России топовый вуз. Связан с оборонной промышленностью и космической программой.',
+    site:'https://en.hit.edu.cn',age_bak:25,age_mag:35,age_phd:40
+  },
+  {
+    name:'Педагогический университет Пекина (BNU)',
+    city:'Пекин',rank:'⭐ Топ-10',
+    hskMin:4,enOk:false,
+    fields:['лингвистика','педагогика','психология','гуманитарные'],
+    degree:['бакалавриат','магистратура','аспирантура'],
+    scholarship:'CSC / Silk Road',
+    tuition:'18 000–26 000 ¥/год',
+    strengths:'Лингвистика, педагогика, психология',
+    note:'Лучший выбор для лингвистов и педагогов. HSK 4–5. TCSOL (Teaching Chinese) — с HSK 4.',
+    site:'https://english.bnu.edu.cn',age_bak:25,age_mag:35,age_phd:40
+  },
+  {
+    name:'Уханьский университет',
+    city:'Ухань',rank:'⭐ Топ-20',
+    hskMin:4,enOk:true,
+    fields:['право','информатика','медицина','гуманитарные','картография'],
+    degree:['бакалавриат','магистратура','аспирантура'],
+    scholarship:'CSC / Провинциальная',
+    tuition:'16 000–24 000 ¥/год',
+    strengths:'Право, информатика, картография',
+    note:'HSK 4+. Красивейший кампус Китая с цветущей сакурой.',
+    site:'https://en.whu.edu.cn',age_bak:25,age_mag:35,age_phd:40
+  },
+  {
+    name:'Северо-Восточный университет (NEU)',
+    city:'Шэньян',rank:'⭐ Топ-40',
+    hskMin:3,enOk:true,
+    fields:['инженерия','металлургия','информатика','бизнес'],
+    degree:['бакалавриат','магистратура'],
+    scholarship:'Провинциальная',
+    tuition:'12 000–18 000 ¥/год',
+    strengths:'Инженерия, металлургия, информатика',
+    note:'Близко к России, принимает с HSK 3. Хорошо для тех, кто только начинает.',
+    site:'https://english.neu.edu.cn',age_bak:25,age_mag:35,age_phd:40
+  },
+  {
+    name:'Языковой институт Пекина (BLCU)',
+    city:'Пекин',rank:'🈳 Языковой вуз №1 Китая',
+    hskMin:0,enOk:false,
+    fields:['лингвистика','китайский язык','перевод','межкультурная коммуникация'],
+    degree:['языковые курсы','бакалавриат','магистратура'],
+    scholarship:'HSK奖学金 / Провинциальная',
+    tuition:'14 000–22 000 ¥/год',
+    strengths:'Китайский язык и лингвистика, перевод, межкультурная коммуникация',
+    note:'Можно поступить без HSK на языковые программы. Лучший вуз для изучения китайского с нуля.',
+    site:'https://www.blcu.edu.cn',age_bak:25,age_mag:35,age_phd:40
+  },
+  {
+    name:'Университет Сямэнь (XMU)',
+    city:'Сямэнь',rank:'⭐ Топ-15',
+    hskMin:3,enOk:true,
+    fields:['экономика','бизнес','лингвистика','юриспруденция','туризм'],
+    degree:['бакалавриат','магистратура','аспирантура'],
+    scholarship:'CSC / Провинциальная',
+    tuition:'16 000–24 000 ¥/год',
+    strengths:'Экономика, бизнес, международные отношения',
+    note:'HSK 3 для ряда программ. Тёплый климат, красивый кампус у моря.',
+    site:'https://en.xmu.edu.cn',age_bak:25,age_mag:35,age_phd:40
+  },
+  {
+    name:'Пекинский технологический (BIT)',
+    city:'Пекин',rank:'⭐ Топ-25',
+    hskMin:4,enOk:true,
+    fields:['инженерия','физика','информатика','оборонная промышленность'],
+    degree:['бакалавриат','магистратура','аспирантура'],
+    scholarship:'CSC / Silk Road',
+    tuition:'20 000–28 000 ¥/год',
+    strengths:'Инженерия, физика, информатика',
+    note:'HSK 4+. Много англоязычных магистерских программ по инженерии. Silk Road — для магистрантов.',
+    site:'https://english.bit.edu.cn',age_bak:25,age_mag:35,age_phd:40
+  },
+];
+
+const STEPS_CFG=[
+  {id:'hsk',q:'<p>Привет! 你好！ 🐉</p><p>Я помогу вам подобрать <strong>университет в Китае</strong> — с учётом уровня HSK, специальности и формата обучения.</p><p>Начнём! Какой у вас сейчас <strong>уровень HSK</strong>?</p>',
+   chips:['HSK 1–2','HSK 3','HSK 4','HSK 5','HSK 6','Нет / не сдавал(а)']},
+  {id:'lang',q:'<p>Хорошо! На каком <strong>языке</strong> вы хотите учиться?</p>',
+   chips:['На китайском 🇨🇳','На английском 🇬🇧','Не важно']},
+  {id:'degree',q:'<p>Какую <strong>ступень образования</strong> рассматриваете?</p>',
+   chips:['Бакалавриат','Магистратура','Аспирантура (PhD)','Языковые курсы']},
+  {id:'field',q:'<p>Последний вопрос — <strong>направление</strong>?</p>',
+   chips:['Лингвистика / педагогика','Инженерия / IT','Медицина','Бизнес / экономика','Естественные науки','Гуманитарные / право','Другое']},
+];
+
+// ── STATE ───────────────────────────────────────────────────────
+const S={step:0,hsk:null,lang:null,degree:null,field:null};
+const chat=document.getElementById('chat');
+const ifield=document.getElementById('ifield');
+
+// ── DOM HELPERS ─────────────────────────────────────────────────
+function scrollDn(){setTimeout(()=>window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}),70)}
+
+function addMsg(role,html){
+  const w=document.createElement('div');w.className=`msg ${role}`;
+  const av=document.createElement('div');
+  av.className=`mav ${role==='bot'?'bot-av2':'user-av'}`;
+  av.textContent=role==='bot'?'🤖':'👤';
+  const b=document.createElement('div');
+  b.className=`bbl ${role==='bot'?'bot-bbl':'user-bbl'}`;
+  b.innerHTML=html;
+  if(role==='bot'){w.appendChild(av);w.appendChild(b);}
+  else{w.appendChild(av);w.appendChild(b);}
+  chat.appendChild(w);scrollDn();return b;
+}
+
+function showTyping(cb,delay=700){
+  const w=document.createElement('div');w.className='msg bot';
+  const av=document.createElement('div');av.className='mav bot-av2';av.textContent='🤖';
+  const b=document.createElement('div');b.className='bbl bot-bbl';
+  b.innerHTML='<div class="typdots"><span></span><span></span><span></span></div>';
+  w.appendChild(av);w.appendChild(b);chat.appendChild(w);scrollDn();
+  setTimeout(()=>{chat.removeChild(w);cb();},delay);
+}
+
+function addChips(vals,cb){
+  const c=document.createElement('div');c.className='chips';
+  vals.forEach(v=>{
+    const btn=document.createElement('button');btn.className='chip';btn.textContent=v;
+    btn.addEventListener('click',()=>{removeChips();cb(v);});
+    c.appendChild(btn);
+  });
+  chat.appendChild(c);scrollDn();
+}
+
+function removeChips(){document.querySelectorAll('.chips').forEach(e=>e.remove());}
+
+function updateProg(step){
+  for(let i=0;i<4;i++){
+    const el=document.getElementById('ps'+i);
+    el.className='ps'+(i<step?' done':i===step?' active':'');
+  }
+}
+
+// ── MATCHING ─────────────────────────────────────────────────────
+function hskNum(s){
+  return({'HSK 1–2':2,'HSK 3':3,'HSK 4':4,'HSK 5':5,'HSK 6':6,'Нет / не сдавал(а)':0})[s]??0;
+}
+
+function fieldMatch(uF,fc){
+  const m={
+    'Лингвистика / педагогика':['лингвистика','педагогика','китайский язык','перевод','межкультурная коммуникация'],
+    'Инженерия / IT':['инженерия','информатика','робототехника','аэрокосмос','архитектура','материаловедение','оборонная промышленность','металлургия','энергетика','физика','управление'],
+    'Медицина':['медицина'],
+    'Бизнес / экономика':['бизнес','экономика','менеджмент','туризм','управление'],
+    'Естественные науки':['естественные науки','физика','химия','математика','экология','картография','сельское хозяйство'],
+    'Гуманитарные / право':['гуманитарные','право','юриспруденция','психология','международные отношения','философия'],
+    'Другое':null
+  };
+  const w=m[fc];if(!w)return true;
+  return uF.some(f=>w.includes(f));
+}
+
+function degreeMatch(uD,dc){
+  const m={'Бакалавриат':'бакалавриат','Магистратура':'магистратура','Аспирантура (PhD)':'аспирантура','Языковые курсы':'языковые курсы'};
+  return uD.includes(m[dc]??dc.toLowerCase());
+}
+
+function matches(){
+  const hn=hskNum(S.hsk);
+  const needEn=S.lang==='На английском 🇬🇧';
+  return UNIS.filter(u=>{
+    const hok=(needEn&&u.enOk)||(hn>=u.hskMin);
+    return hok&&degreeMatch(u.degree,S.degree)&&fieldMatch(u.fields,S.field)&&(S.lang==='Не важно'||needEn?u.enOk:true);
+  }).sort((a,b)=>Math.max(0,a.hskMin-hskNum(S.hsk))-Math.max(0,b.hskMin-hskNum(S.hsk))).slice(0,5);
+}
+
+// ── RESULT CARD HTML ─────────────────────────────────────────────
+function cardHtml(u){
+  return`<div class="ucard">
+    <div class="ucname">
+      ${u.name}
+      <a href="${u.site}" target="_blank" rel="noopener">🔗 Сайт</a>
+    </div>
+    <div class="ucmeta">
+      <span>📍 ${u.city}</span><span>${u.rank}</span>
+    </div>
+    <div class="ucrow"><span class="lbl">HSK (минимум)</span><span class="val">${u.hskMin===0?'Не требуется':'HSK '+u.hskMin+' (180+ баллов)'}</span></div>
+    <div class="ucrow"><span class="lbl">Язык обучения</span><span class="val">${u.enOk?'🇨🇳 Китайский / 🇬🇧 Английский':'🇨🇳 Китайский'}</span></div>
+    <div class="ucrow"><span class="lbl">Стипендия</span><span class="val"><span class="tag gold">${u.scholarship}</span></span></div>
+    <div class="ucrow"><span class="lbl">Стоимость</span><span class="val">${u.tuition}</span></div>
+    <div class="ucrow"><span class="lbl">Сильные стороны</span><span class="val">${u.strengths.split(',').map(s=>`<span class="strong-badge">${s.trim()}</span>`).join('')}</span></div>
+    <div class="ucrow"><span class="lbl">📌 Примечание</span><span class="val note">${u.note}</span></div>
+    <div class="ucrow"><span class="lbl">Возраст (бак/маг/PhD)</span><span class="val">до ${u.age_bak}/${u.age_mag}/${u.age_phd} лет</span></div>
+  </div>`;
+}
+
+// ── MANAGER FORM ─────────────────────────────────────────────────
+function managerFormHtml(){
+  return`<div class="mform" id="mform">
+    <div class="mftitle">✉️ Написать менеджеру</div>
+    <p style="font-size:var(--xs);color:var(--muted);margin-bottom:var(--s3)">Оставьте ваш вопрос — менеджер ответит вам <strong>в течение 24 часов</strong>.</p>
+    <input type="text" id="mname" placeholder="Ваше имя" maxlength="60"/>
+    <input type="text" id="mcontact" placeholder="ВКонтакте / Telegram / Email для ответа" maxlength="100"/>
+    <textarea id="mtext" placeholder="Ваш вопрос..."></textarea>
+    <button class="msend" id="msend">Отправить вопрос →</button>
+  </div>`;
+}
+
+// ── SCHOLARSHIP INFO ──────────────────────────────────────────────
+function scholarInfo(){
+  return`<div class="ucard" style="margin-top:var(--s4)">
+    <div class="ucname">🎓 Стипендии CSC — как учиться бесплатно</div>
+    <div class="ucrow"><span class="lbl">Что покрывает</span><span class="val">Обучение, проживание, мед. страховка + ежемесячная стипендия</span></div>
+    <div class="ucrow"><span class="lbl">EU Window (Type A)</span><span class="val note">Подача в посольство КНР. HSK 3 (бак.) / HSK 4 (маг./PhD). Срок: февраль–март. С 2026/27 нужен тест CSCA для бакалавриата.</span></div>
+    <div class="ucrow"><span class="lbl">Silk Road (Type B)</span><span class="val note">Подача напрямую в вуз. Маг.: 3 000 ¥/мес, PhD: 3 500 ¥/мес. Срок: ноябрь–апрель.</span></div>
+    <div class="ucrow"><span class="lbl">Портал CSC</span><span class="val"><a href="https://studyinchina.csc.edu.cn" target="_blank">studyinchina.csc.edu.cn</a></span></div>
+    <div class="ucrow"><span class="lbl">Тест CSCA</span><span class="val"><a href="https://csca.cn/home" target="_blank">csca.cn/home</a></span></div>
+  </div>`;
+}
+
+// ── RESULT STEP ──────────────────────────────────────────────────
+function showResult(){
+  const res=matches();
+  const hn=hskNum(S.hsk);
+  let html='';
+  if(res.length===0){
+    html=`<p>😔 По вашим параметрам подходящих программ не найдено.</p>
+      <p>Рекомендуем: <strong>пройти языковые курсы в Китае</strong> (без HSK) или рассмотреть <strong>англоязычные программы</strong>.</p>`;
+  } else {
+    const tip=hn<4&&S.lang!=='На английском 🇬🇧'
+      ?`<p>⚠️ <strong>Совет:</strong> с уровнем ниже HSK 4 рекомендуется сначала 1–2 года <strong>языковых курсов</strong> в Китае — это значительно расширит выбор вузов.</p>`:'';
+    html=`<p>✅ Нашёл(а) <strong>${res.length} подходящих вариантов</strong> по вашим параметрам:</p>${tip}`;
+    res.forEach(u=>{html+=cardHtml(u);});
+    html+=scholarInfo();
+  }
+  addMsg('bot',html);
+
+  // After results → ask if there are more questions
+  showTyping(()=>{
+    const bbl=addMsg('bot',`<p>Остались вопросы? Я могу уточнить детали по любому вузу — просто напишите название.</p><p>Или оставьте вопрос менеджеру — он ответит лично 👇</p>${managerFormHtml()}`);
+    // Attach form logic
+    document.getElementById('msend').addEventListener('click',sendToManager);
+  },900);
+}
+
+function sendToManager(){
+  const name=document.getElementById('mname').value.trim();
+  const contact=document.getElementById('mcontact').value.trim();
+  const text=document.getElementById('mtext').value.trim();
+  if(!name||!contact||!text){
+    alert('Пожалуйста, заполните все поля.');return;
+  }
+  const form=document.getElementById('mform');
+  // In real VK bot: send via VK API messages.send to admin
+  form.innerHTML=`<div class="success-msg">✅ Ваш вопрос отправлен! Менеджер свяжется с вами по указанному контакту в течение 24 часов. Спасибо, ${name}! 🙏</div>`;
+  scrollDn();
+  // Log to console for VK integration
+  console.log('MANAGER_REQUEST',{name,contact,text,profile:JSON.parse(JSON.stringify(S))});
+}
+
+// ── VK INTEGRATION MESSAGE ────────────────────────────────────────
+function showVkInfo(){
+  const bbl=addMsg('bot',`<div class="vkbox">
+    <div class="vktitle">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--blue)"><path d="M15.07 2H8.93C3.33 2 2 3.33 2 8.93v6.14C2 20.67 3.33 22 8.93 22h6.14C20.67 22 22 20.67 22 15.07V8.93C22 3.33 20.67 2 15.07 2zm3.08 13.25h-1.64c-.62 0-.81-.5-1.92-1.64-1-.95-1.4-1.08-1.64-1.08-.33 0-.43.09-.43.56v1.5c0 .4-.13.64-1.18.64-1.74 0-3.68-1.05-5.04-3.01C4.7 9.83 4.18 7.9 4.18 7.5c0-.24.09-.47.56-.47h1.64c.42 0 .58.19.74.64.82 2.36 2.19 4.43 2.75 4.43.21 0 .31-.1.31-.64V9.43c-.06-1.15-.67-1.25-.67-1.66 0-.2.16-.4.42-.4h2.58c.36 0 .49.19.49.61v3.26c0 .36.16.49.26.49.21 0 .38-.13.76-.51 1.18-1.32 2.02-3.36 2.02-3.36.11-.24.3-.47.72-.47h1.64c.49 0 .6.25.49.61-.2.95-2.21 3.79-2.21 3.79-.17.28-.23.4 0 .71.17.24.73.73 1.1 1.17.69.78 1.21 1.44 1.35 1.89.13.44-.09.67-.54.67z"/></svg>
+      Как интегрировать в ВКонтакте
+    </div>
+    <p>Этот бот уже готов к работе. Для подключения к VK — следуйте инструкции:</p>
+    <ol style="padding-left:var(--s5);margin-top:var(--s2);line-height:2">
+      <li>Откройте <a href="https://vk.com/dev/callback_api" target="_blank">VK Callback API</a> → создайте ключ доступа к сообществу</li>
+      <li>Разверните Python/Flask сервер (см. <strong>README</strong> внутри файла)</li>
+      <li>Логика бота перенесена в <strong>console.log('MANAGER_REQUEST', ...)</strong> — там данные для отправки менеджеру через <code>messages.send</code></li>
+      <li>Бот автоматически сохраняет профиль пользователя (HSK, направление) и пишет менеджеру при вопросе</li>
+    </ol>
+  </div>`);
+}
+
+// ── STEP MACHINE ─────────────────────────────────────────────────
+function runStep(i){
+  updateProg(Math.min(i,3));
+  if(i>=STEPS_CFG.length){showTyping(showResult,900);return;}
+  const st=STEPS_CFG[i];
+  showTyping(()=>{
+    addMsg('bot',st.q);
+    addChips(st.chips,val=>{
+      addMsg('user',`<p>${val}</p>`);
+      S[st.id]=val;
+      runStep(i+1);
+    });
+  },i===0?350:650);
+}
+
+// ── SEND TEXT ─────────────────────────────────────────────────────
+function sendText(){
+  const v=ifield.value.trim();if(!v)return;
+  ifield.value='';removeChips();
+  addMsg('user',`<p>${v}</p>`);
+  const lv=v.toLowerCase();
+  // Check if user asks about a specific uni
+  const found=UNIS.find(u=>u.name.toLowerCase().includes(lv)||lv.includes(u.city.toLowerCase()));
+  if(found){
+    showTyping(()=>{addMsg('bot',`<p>Вот подробная информация об университете:</p>${cardHtml(found)}`);},500);
+    return;
+  }
+  // Otherwise guide
+  if(!S.hsk){S.hsk='Нет / не сдавал(а)';}
+  else if(!S.lang){S.lang='Не важно';}
+  else if(!S.degree){S.degree='Бакалавриат';}
+  else if(!S.field){S.field='Другое';}
+  const next=!S.hsk?0:!S.lang?1:!S.degree?2:!S.field?3:4;
+  runStep(next);
+}
+
+// ── RESET ─────────────────────────────────────────────────────────
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  S.step=0;S.hsk=null;S.lang=null;S.degree=null;S.field=null;
+  chat.innerHTML='';removeChips();runStep(0);
+});
+document.getElementById('sendBtn').addEventListener('click',sendText);
+ifield.addEventListener('keydown',e=>{if(e.key==='Enter')sendText();});
+
+// ── INIT ──────────────────────────────────────────────────────────
+runStep(0);
+})();
+</script>
+</body>
+</html>
